@@ -118,6 +118,7 @@ t0                  t1                               t2                         
 
 ## 延伸阅读
 
+- 站内关联：[Chunked Prefill 与 Stall-free Batching（Sarathi-Serve 无停顿分块调度）](Chunked-Prefill与Stall-free-Batching.md)（深入 Roofline 耗时模型、Algorithm 3 三级排班与 Token Budget 切块代价）
 - Orca（OSDI'22）：[Orca: A Distributed Serving System for Transformer-Based Generative Models](https://www.usenix.org/conference/osdi22/presentation/yu)（首次系统提出迭代级连续批处理调度思想）
 - vLLM / PagedAttention（SOSP'23）：[Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180)（KV Cache 分页显存管理与显存耗尽抢占机制）
 - Sarathi-Serve（OSDI'24）：[Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve](https://www.usenix.org/conference/osdi24/presentation/agrawal)（Chunked Prefill 混合批处理消除生成停顿）
