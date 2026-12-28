@@ -12,6 +12,8 @@
 - **AI与Agent**
   - **核心概念**
     - [Workflow（确定性工作流）与 Autonomous Agent（自主智能体）](AI与Agent/核心概念/Workflow与Autonomous-Agent.md)：确定性工作流与自主智能体的定义、核心区别与自主度光谱
+  - **大模型推理**
+    - [Prefill、Decode 与 Continuous Batching](AI与Agent/大模型推理/Prefill、Decode与Continuous-Batching.md)：大模型推理两阶段特征、连续批处理执行流程、容量上限与常见误区辨析
 
 ## 记法约定
 
