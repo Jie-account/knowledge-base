@@ -82,6 +82,6 @@ t0                 t1                          t2                              t
 
 ## 延伸阅读
 
-- 站内关联：[Prefill、Decode 与 Continuous Batching](Prefill、Decode与Continuous-Batching.md)（理解 TTFT 与 TPOT 背后各自对应的计算/显存带宽瓶颈与混合批次干扰）
+- 站内关联：[Prefill 与 Decode](Prefill与Decode.md)（两阶段的计算与显存带宽瓶颈）、[Continuous Batching 与请求调度](Continuous-Batching与请求调度.md)（排队和批次调度对延迟的影响）
 - NVIDIA AIPerf：[AI-Perf Metrics Reference](https://docs.nvidia.com/aiperf/reference/ai-perf-metrics-reference)（流式推理指标标准定义，涵盖 TTFT、ITL/TPOT 及有效首帧判定规则）
 - OSDI'24：[DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving](https://www.usenix.org/conference/osdi24/presentation/zhong-yinmin)（从 TTFT 与 TPOT 双重延迟目标出发定义有效吞吐 Goodput）

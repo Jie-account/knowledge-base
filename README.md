@@ -13,9 +13,7 @@
   - **核心概念**
     - [Workflow（确定性工作流）与 Autonomous Agent（自主智能体）](AI与Agent/核心概念/Workflow与Autonomous-Agent.md)：确定性工作流与自主智能体的定义、核心区别与自主度光谱
   - **大模型推理**
-    - [Prefill、Decode 与 Continuous Batching](AI与Agent/大模型推理/Prefill、Decode与Continuous-Batching.md)：大模型推理两阶段特征、连续批处理执行流程、容量上限与常见误区辨析
-    - [TTFT 与 TPOT（大模型流式推理延迟指标）](AI与Agent/大模型推理/TTFT与TPOT.md)：首字延迟与平均单字生成间隔的起止节点、计算公式与常见口径陷阱
-    - [Chunked Prefill 与 Stall-free Batching（Sarathi-Serve 无停顿分块调度）](AI与Agent/大模型推理/Chunked-Prefill与Stall-free-Batching.md)：Roofline 算术强度临界点、生成停顿成因、Stall-free 三级排班算法与 Token Budget 切块代价
+    - [大模型推理主题索引](AI与Agent/大模型推理/README.md)：按推理阶段、请求调度、延迟指标和调度优化组织相关文档
 
 ## 记法约定
 

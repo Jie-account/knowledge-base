@@ -1,6 +1,6 @@
 # Chunked Prefill 与 Stall-free Batching（Sarathi-Serve 无停顿分块调度）
 
-> 前置基础：Prefill / Decode 两阶段概念与连续批处理执行流程见 [Prefill、Decode 与 Continuous Batching](Prefill、Decode与Continuous-Batching.md)；TTFT / TPOT / ITL 口径见 [TTFT 与 TPOT](TTFT与TPOT.md)。
+> 前置基础：[Prefill 与 Decode](Prefill与Decode.md) 介绍推理的两个阶段，[Continuous Batching 与请求调度](Continuous-Batching与请求调度.md) 介绍连续批处理的执行流程，[TTFT 与 TPOT](TTFT与TPOT.md) 说明 TTFT、TPOT 和 ITL 的测量口径。
 
 这篇笔记聚焦 **Sarathi-Serve（OSDI'24）** 论文的核心机理：它从 GPU 硬件耗时公式出发，解释为什么传统连续批处理（早期 vLLM、Orca）仍会在高吞吐下把正在生成的请求卡死，以及如何通过 **Chunked-Prefills（分块预填充）+ Stall-free Batching（无停顿批处理）** 打破“吞吐与延迟二选一”的死结。
 
@@ -136,6 +136,6 @@ def schedule_one_iteration(running_batch, waiting_queue, token_budget):
 
 ## 延伸阅读
 
-- 站内关联：[Prefill、Decode 与 Continuous Batching](Prefill、Decode与Continuous-Batching.md)｜[TTFT 与 TPOT](TTFT与TPOT.md)
+- 站内关联：[Prefill 与 Decode](Prefill与Decode.md)｜[Continuous Batching 与请求调度](Continuous-Batching与请求调度.md)｜[TTFT 与 TPOT](TTFT与TPOT.md)
 - 原文论文（USENIX OSDI'24）：[Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve](https://www.usenix.org/conference/osdi24/presentation/agrawal)
 - 开源实现：[microsoft/sarathi-serve](https://github.com/microsoft/sarathi-serve)
