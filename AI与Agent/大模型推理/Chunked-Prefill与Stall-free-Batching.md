@@ -112,8 +112,13 @@ def schedule_one_iteration(running_batch, waiting_queue, token_budget):
 
 ## 五、三个容易混淆的点（回顾必看）
 
-1. **Decode 批次“搭便车”摊薄的是模型权重搬运，而不是 KV Cache**
-   - 同一模型的线性层权重被批次内所有 Token 共享，所以加塞 Prefill 切片几乎不增加权重读取耗时 $T_{\text{mem}}$；而 Attention 层的 KV Cache 是各请求独立的，不能跨请求共享摊薄。
+1. **批处理共享模型权重与前缀缓存共享 KV 的区别**
+   - **模型权重共享**：同一模型的请求可以通过批处理共同使用模型权重，摊薄权重读取成本。即使请求的输入内容完全不同，也可以获得这种收益。
+   - **KV Cache 共享**：当多个请求具有相同前缀且缓存条件满足时，推理引擎可以让它们共同引用相同的物理 KV Block，减少重复计算和重复存储。
+   - **注意力计算**：即使多个请求共享了相同的历史 KV，它们的新 Token 仍然需要使用各自的 Q，与历史 K、V 完成对应的注意力计算。
+
+   Sarathi-Serve 中 Decode 与 Prefill 混合批处理所利用的主要是模型权重读取的摊薄和 GPU 算力余量。前缀缓存则通过复用已有 KV，进一步减少重复计算。两种优化可以同时存在。
+
 2. **支持混合批处理（Orca）≠ 消除了生成停顿**
    - 只要不给单轮 Prefill 切片设上限，把完整长 Prompt 与 Decode 混在同一批里照样会把单步迭代拉到数秒；真正消除停顿的关键是 **Chunked-Prefill + Token Budget 封顶**。
 3. **开启了 Chunked-Prefill ≠ 长 Prefill 对正在 Decode 的请求完全零影响**
@@ -137,5 +142,6 @@ def schedule_one_iteration(running_batch, waiting_queue, token_budget):
 ## 延伸阅读
 
 - 站内关联：[Prefill 与 Decode](Prefill与Decode.md)｜[Continuous Batching 与请求调度](Continuous-Batching与请求调度.md)｜[TTFT 与 TPOT](TTFT与TPOT.md)
+- [PagedAttention 与 KV Block 管理](PagedAttention与KV-Block管理.md)（物理块共享、缓存回收及 KV Block 与 Prefill Chunk 的区别）
 - 原文论文（USENIX OSDI'24）：[Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve](https://www.usenix.org/conference/osdi24/presentation/agrawal)
 - 开源实现：[microsoft/sarathi-serve](https://github.com/microsoft/sarathi-serve)
