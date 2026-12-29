@@ -6,7 +6,7 @@
 
 | 文档名 | 标题 | 内容概要 |
 |---|---|---|
-| [Prefill与Decode.md](Prefill与Decode.md) | Prefill 与 Decode | 解释一次大语言模型请求如何经历 Prefill 和 Decode 两个阶段，说明两者分别处理什么内容、为什么一个更依赖 GPU 计算能力而另一个更依赖显存带宽，并总结两阶段对首字延迟和持续生成速度的影响。 |
+| [Prefill与Decode.md](Prefill与Decode.md) | Prefill 与 Decode | 解释大语言模型推理中 Prefill 与 Decode 的计算特征和硬件瓶颈，结合批处理、Token Budget、调度等待及 KV Cache 显存竞争，说明两个阶段如何相互影响，以及这种干扰如何反映在首字延迟和持续生成速度上。 |
 | [KV-Cache与前缀复用.md](KV-Cache与前缀复用.md) | KV Cache 与前缀复用 | 从注意力计算中的 Q、K、V 出发，解释 KV Cache 保存的内容、单请求内部复用与跨请求前缀复用的原理，以及相同前缀、预计复用量与实际命中量之间的区别，并通过数值案例说明缓存命中后仍然存在的历史上下文读取与注意力计算开销。 |
 | [PagedAttention与KV-Block管理.md](PagedAttention与KV-Block管理.md) | PagedAttention 与 KV Block 管理 | 从 KV Cache 显存占用和连续分配产生的内外部碎片出发，解释分页管理、逻辑块与物理块映射、块表及前缀共享机制，结合 vLLM V1 的实现和完整算例说明整块匹配、引用计数、空闲队列、LRU 淘汰与显存分配之间的关系。 |
 | [Continuous-Batching与请求调度.md](Continuous-Batching与请求调度.md) | Continuous Batching 与请求调度 | 解释推理引擎如何让请求进入等待队列、加入运行批次、持续生成并最终退出，重点说明连续批处理相对静态批处理的变化，以及并发请求数、单步 Token 预算和 KV Cache 显存如何共同限制调度。 |
