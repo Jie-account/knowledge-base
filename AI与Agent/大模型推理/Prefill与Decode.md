@@ -41,6 +41,6 @@
 
 - [KV Cache 与前缀复用](KV-Cache与前缀复用.md)（历史中间结果的保存、复用条件及注意力读取成本）
 - [Continuous Batching 与请求调度](Continuous-Batching与请求调度.md)（多条请求如何在同一批次中推进）
-- [TTFT 与 TPOT](TTFT与TPOT.md)（首字延迟与后续生成间隔的测量口径）
+- [TTFT、TPOT 与 ITL](TTFT、TPOT与ITL.md)（首字延迟与后续生成间隔的测量口径）
 - [Chunked Prefill 与 Stall-free Batching](Chunked-Prefill与Stall-free-Batching.md)（长输入如何分多轮处理）
 - DistServe（OSDI'24）：[DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving](https://www.usenix.org/conference/osdi24/presentation/zhong-yinmin)（剖析同卡 Prefill-Decode 干扰及 PD 分离架构）

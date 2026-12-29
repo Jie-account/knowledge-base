@@ -89,7 +89,7 @@ t0                  t1                               t2                         
 ## 延伸阅读
 
 - [Prefill 与 Decode](Prefill与Decode.md)（两阶段的计算特征及批处理的动机）
-- [TTFT 与 TPOT](TTFT与TPOT.md)（排队与生成停顿对流式延迟的影响）
+- [TTFT、TPOT 与 ITL](TTFT、TPOT与ITL.md)（排队与生成停顿对流式延迟的影响）
 - [Chunked Prefill 与 Stall-free Batching（Sarathi-Serve 无停顿分块调度）](Chunked-Prefill与Stall-free-Batching.md)（深入 Roofline 耗时模型、Algorithm 3 三级排班与 Token Budget 切块代价）
 - Orca（OSDI'22）：[Orca: A Distributed Serving System for Transformer-Based Generative Models](https://www.usenix.org/conference/osdi22/presentation/yu)（首次系统提出迭代级连续批处理调度思想）
 - vLLM / PagedAttention（SOSP'23）：[Efficient Memory Management for Large Language Model Serving with PagedAttention](https://arxiv.org/abs/2309.06180)（KV Cache 分页显存管理与显存耗尽抢占机制）
