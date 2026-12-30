@@ -12,6 +12,7 @@
 | [Continuous-Batching与请求调度.md](Continuous-Batching与请求调度.md) | Continuous Batching 与请求调度 | 解释推理引擎如何让请求进入等待队列、加入运行批次、持续生成并最终退出，重点说明连续批处理相对静态批处理的变化，以及并发请求数、单步 Token 预算和 KV Cache 显存如何共同限制调度。 |
 | [TTFT、TPOT与ITL.md](TTFT、TPOT与ITL.md) | TTFT、TPOT 与 ITL | 用两条平均速度相同的流式请求说明首字等待、平均生成速度与局部停顿的区别，结合多词元数据块解释逐词间隔的测量边界，以及按请求和按间隔统计时分母的差异。 |
 | [Chunked-Prefill与Stall-free-Batching.md](Chunked-Prefill与Stall-free-Batching.md) | Chunked Prefill 与 Stall-free Batching | 解释长 Prompt 为什么会阻塞正在 Decode 的请求，以及 Sarathi-Serve 如何利用 Decode 阶段的算力余量，通过分块预填充、Token Budget 和分级调度降低生成停顿，同时分析过度切块带来的显存读取、固定开销和 Tile 对齐代价。 |
+| [推理响应中的Usage字段.md](推理响应中的Usage字段.md) | 推理响应中的 Usage 字段 | 解释大模型推理接口中 `usage` 统计对象的核心字段（输入、输出、总计、前缀缓存命中与思考 Token）、流式响应中的返回时机，以及它在逻辑输入与实际计算量区分、事后统计边界和延迟测量中的常见误区。 |
 
 ## 维护约定
 
